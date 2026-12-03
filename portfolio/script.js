@@ -331,11 +331,15 @@ document.addEventListener('DOMContentLoaded', () => {
           EMAILJS_CONFIG.SERVICE_ID,
           EMAILJS_CONFIG.TEMPLATE_ID,
           {
+            name: senderName,
             from_name: senderName,
+            email: senderEmail,
             from_email: senderEmail,
             reply_to: senderEmail,
+            title: subject,
             subject: subject,
             message: message,
+            time: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
             to_name: 'Shivam Singh',
             to_email: EMAILJS_CONFIG.RECIPIENT_EMAIL
           }
