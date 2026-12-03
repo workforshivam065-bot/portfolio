@@ -235,18 +235,45 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   initSkillsFilter();
 
-  // --- CONTACT FORM VALIDATION & HANDLING ---
+  // --- CONTACT FORM VALIDATION & EMAILJS INTEGRATION ---
+  const EMAILJS_CONFIG = {
+    PUBLIC_KEY: 'YOUR_EMAILJS_PUBLIC_KEY',
+    SERVICE_ID: 'YOUR_EMAILJS_SERVICE_ID',
+    TEMPLATE_ID: 'YOUR_EMAILJS_TEMPLATE_ID',
+    RECIPIENT_EMAIL: 'shivamsingh88442288@gmail.com'
+  };
+
+  function isEmailJsConfigured() {
+    return (
+      EMAILJS_CONFIG.PUBLIC_KEY &&
+      EMAILJS_CONFIG.SERVICE_ID &&
+      EMAILJS_CONFIG.TEMPLATE_ID &&
+      !EMAILJS_CONFIG.PUBLIC_KEY.startsWith('YOUR_') &&
+      !EMAILJS_CONFIG.SERVICE_ID.startsWith('YOUR_') &&
+      !EMAILJS_CONFIG.TEMPLATE_ID.startsWith('YOUR_')
+    );
+  }
+
+  if (typeof window.emailjs !== 'undefined' && isEmailJsConfigured()) {
+    window.emailjs.init({ publicKey: EMAILJS_CONFIG.PUBLIC_KEY });
+  }
+
   const contactForm = document.getElementById('portfolio-contact-form');
   const formSubmitStatus = document.getElementById('form-submit-status');
 
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const nameInput = document.getElementById('form-name');
       const emailInput = document.getElementById('form-email');
       const subjectInput = document.getElementById('form-subject');
       const messageInput = document.getElementById('form-message');
+
+      const senderName = nameInput.value.trim();
+      const senderEmail = emailInput.value.trim();
+      const subject = subjectInput.value.trim();
+      const message = messageInput.value.trim();
 
       let isFormValid = true;
 
@@ -258,51 +285,87 @@ document.addEventListener('DOMContentLoaded', () => {
         formSubmitStatus.style.display = 'none';
       }
 
-      if (!nameInput.value.trim()) {
+      if (!senderName) {
         nameInput.classList.add('invalid');
         isFormValid = false;
       }
 
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailInput.value.trim() || !emailRegex.test(emailInput.value.trim())) {
+      if (!senderEmail || !emailRegex.test(senderEmail)) {
         emailInput.classList.add('invalid');
         isFormValid = false;
       }
 
-      if (!subjectInput.value.trim()) {
+      if (!subject) {
         subjectInput.classList.add('invalid');
         isFormValid = false;
       }
 
-      if (!messageInput.value.trim()) {
+      if (!message) {
         messageInput.classList.add('invalid');
         isFormValid = false;
       }
 
-      if (isFormValid) {
-        const submitBtn = contactForm.querySelector('button[type="submit"]');
-        const originalBtnText = submitBtn.innerHTML;
-        
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = 'Sending Message...';
+      if (!isFormValid) return;
 
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.innerHTML;
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Sending Message...';
+
+      try {
+        if (typeof window.emailjs === 'undefined') {
+          throw new Error('EmailJS SDK could not be loaded.');
+        }
+
+        if (!isEmailJsConfigured()) {
+          throw new Error(
+            'EmailJS is not configured yet. Add your Service ID, Template ID, and Public Key in script.js (or write to ' +
+            EMAILJS_CONFIG.RECIPIENT_EMAIL +
+            ').'
+          );
+        }
+
+        await window.emailjs.send(
+          EMAILJS_CONFIG.SERVICE_ID,
+          EMAILJS_CONFIG.TEMPLATE_ID,
+          {
+            from_name: senderName,
+            from_email: senderEmail,
+            reply_to: senderEmail,
+            subject: subject,
+            message: message,
+            to_name: 'Shivam Singh',
+            to_email: EMAILJS_CONFIG.RECIPIENT_EMAIL
+          }
+        );
+
+        if (formSubmitStatus) {
+          formSubmitStatus.textContent = `Thank you, ${senderName}! Your message has been sent successfully.`;
+          formSubmitStatus.className = 'form-submit-status success';
+          formSubmitStatus.style.display = 'block';
+        }
+
+        contactForm.reset();
         setTimeout(() => {
           if (formSubmitStatus) {
-            formSubmitStatus.textContent = 'Thank you, Shivam! Your message has been received successfully.';
-            formSubmitStatus.classList.add('success');
-            formSubmitStatus.style.display = 'block';
+            formSubmitStatus.style.display = 'none';
           }
-
-          contactForm.reset();
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnText;
-
-          setTimeout(() => {
-            if (formSubmitStatus) {
-              formSubmitStatus.style.display = 'none';
-            }
-          }, 6000);
-        }, 1200);
+        }, 6000);
+      } catch (err) {
+        console.error('Contact form email error:', err);
+        if (formSubmitStatus) {
+          formSubmitStatus.textContent =
+            err && err.message
+              ? err.message
+              : `Unable to send message right now. Please email ${EMAILJS_CONFIG.RECIPIENT_EMAIL} directly.`;
+          formSubmitStatus.className = 'form-submit-status error';
+          formSubmitStatus.style.display = 'block';
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnText;
       }
     });
   }

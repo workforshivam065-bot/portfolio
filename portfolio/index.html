@@ -34,6 +34,9 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js"></script>
 
+  <!-- EmailJS Browser SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
   <!-- Schema.org JSON-LD Structured Data for SEO -->
   <script type="application/ld+json">
   [
@@ -1237,25 +1240,25 @@
             <div class="form-group-row">
               <div class="form-group">
                 <label for="form-name" class="form-label">Full Name</label>
-                <input type="text" id="form-name" class="form-input" placeholder="Your Name" required>
+                <input type="text" id="form-name" name="from_name" class="form-input" placeholder="Your Name" required>
                 <span class="form-error">Please enter your full name.</span>
               </div>
               <div class="form-group">
                 <label for="form-email" class="form-label">Email Address</label>
-                <input type="email" id="form-email" class="form-input" placeholder="name@example.com" required>
+                <input type="email" id="form-email" name="from_email" class="form-input" placeholder="name@example.com" required>
                 <span class="form-error">Please enter a valid email address.</span>
               </div>
             </div>
 
             <div class="form-group">
               <label for="form-subject" class="form-label">Subject</label>
-              <input type="text" id="form-subject" class="form-input" placeholder="Collaboration / Job Opportunity" required>
+              <input type="text" id="form-subject" name="subject" class="form-input" placeholder="Collaboration / Job Opportunity" required>
               <span class="form-error">Please enter a subject.</span>
             </div>
 
             <div class="form-group">
               <label for="form-message" class="form-label">Message</label>
-              <textarea id="form-message" class="form-input" rows="5" placeholder="Write your message here..." required></textarea>
+              <textarea id="form-message" name="message" class="form-input" rows="5" placeholder="Write your message here..." required></textarea>
               <span class="form-error">Please write a message.</span>
             </div>
 

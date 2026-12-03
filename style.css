@@ -1991,6 +1991,13 @@ body.light-theme .drawer-inner {
   border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
+.form-submit-status.error {
+  display: block;
+  background-color: rgba(239, 68, 68, 0.14);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
 /* 
   =========================================
   FOOTER SECTION
