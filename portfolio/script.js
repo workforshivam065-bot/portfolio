@@ -184,6 +184,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // --- DELEGATED CARD "READ MORE" COLLAPSIBLE CONTROLLER ---
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.card-readmore-btn');
+    if (!btn) return;
+
+    const collapsible = btn.previousElementSibling;
+    if (!collapsible || !collapsible.classList.contains('card-collapsible')) return;
+
+    const isOpen = collapsible.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(isOpen));
+    collapsible.setAttribute('aria-hidden', String(!isOpen));
+
+    const label = btn.querySelector('.readmore-label');
+    if (label) {
+      label.textContent = isOpen ? 'Show Less' : 'Read More';
+    }
+  });
+
   // --- SKILLS CATEGORY FILTER TABS CONTROLLER ---
   function initSkillsFilter() {
     const filterTabsContainer = document.getElementById('skills-filter-tabs');
@@ -499,20 +517,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
+      const visibleBullet = isFeatured && bullets.length > 0 ? bullets[0] : null;
+      const extraBullets = isFeatured ? bullets.slice(1) : bullets;
+      const hasCollapsible = extraBullets.length > 0 || Boolean(proj.problem_solved);
+
       return `
         <article class="project-card ${isFeatured ? 'project-featured' : ''} glass-card reveal active">
-          ${isFeatured ? `
-            <span class="featured-flag-badge">
-              <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-              ${escapeHtml(proj.featured_flag_label || 'Flagship AI Project')}
-            </span>
-          ` : ''}
-
           <div class="project-card-header">
             ${iconSvg}
           </div>
 
           <div class="project-card-body">
+            ${isFeatured ? `
+              <span class="featured-flag-badge">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                ${escapeHtml(proj.featured_flag_label || 'Flagship AI Project')}
+              </span>
+            ` : ''}
+
             <div class="project-tags">
               ${tags.map(t => `<span class="project-tag">${escapeHtml(t)}</span>`).join('')}
             </div>
@@ -520,14 +542,29 @@ document.addEventListener('DOMContentLoaded', () => {
             <h3 class="project-title">${escapeHtml(proj.title)}</h3>
             <p class="project-desc">${escapeHtml(proj.description)}</p>
 
-            ${bullets.length > 0 ? `
+            ${visibleBullet ? `
               <ul class="featured-bullets">
-                ${bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
+                <li>${escapeHtml(visibleBullet)}</li>
               </ul>
             ` : ''}
 
-            ${proj.problem_solved ? `
-              <p class="project-problem"><strong>Problem Solved:</strong> ${escapeHtml(proj.problem_solved)}</p>
+            ${hasCollapsible ? `
+              <div class="card-collapsible" aria-hidden="true">
+                <div class="card-collapsible-inner">
+                  ${extraBullets.length > 0 ? `
+                    <ul class="featured-bullets featured-bullets--extra">
+                      ${extraBullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
+                    </ul>
+                  ` : ''}
+                  ${proj.problem_solved ? `
+                    <p class="project-problem"><strong>Problem Solved:</strong> ${escapeHtml(proj.problem_solved)}</p>
+                  ` : ''}
+                </div>
+              </div>
+              <button type="button" class="card-readmore-btn" aria-expanded="false">
+                <span class="readmore-label">Read More</span>
+                <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+              </button>
             ` : ''}
 
             <div class="project-links">
@@ -558,6 +595,8 @@ document.addEventListener('DOMContentLoaded', () => {
     grid.innerHTML = experience.map(exp => {
       const bullets = Array.isArray(exp.bullets) ? exp.bullets : [];
       const tags = Array.isArray(exp.tags) ? exp.tags : [];
+      const firstBullet = bullets[0];
+      const extraBullets = bullets.slice(1);
 
       return `
         <article class="experience-card glass-card reveal active">
@@ -575,9 +614,25 @@ document.addEventListener('DOMContentLoaded', () => {
             </span>
           </div>
 
-          <ul class="experience-bullets">
-            ${bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
-          </ul>
+          ${firstBullet ? `
+            <ul class="experience-bullets">
+              <li>${escapeHtml(firstBullet)}</li>
+            </ul>
+          ` : ''}
+
+          ${extraBullets.length > 0 ? `
+            <div class="card-collapsible" aria-hidden="true">
+              <div class="card-collapsible-inner">
+                <ul class="experience-bullets experience-bullets--extra">
+                  ${extraBullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+            <button type="button" class="card-readmore-btn" aria-expanded="false">
+              <span class="readmore-label">Read More</span>
+              <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+            </button>
+          ` : ''}
 
           <div class="experience-tags">
             ${tags.map(t => `<span class="experience-tag">${escapeHtml(t)}</span>`).join('')}
@@ -620,15 +675,23 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           ` : ''}
 
-          ${edu.description ? `<p style="margin-top: 1rem;">${escapeHtml(edu.description)}</p>` : ''}
+          ${edu.description ? `<p>${escapeHtml(edu.description)}</p>` : ''}
 
           ${tags.length > 0 ? `
-            <div class="education-coursework" style="margin-top: auto;">
-              <h5>Key Coursework &amp; Topics:</h5>
-              <div class="course-tags">
-                ${tags.map(t => `<span class="course-tag">${escapeHtml(t)}</span>`).join('')}
+            <div class="card-collapsible" aria-hidden="true">
+              <div class="card-collapsible-inner">
+                <div class="education-coursework">
+                  <h5>Key Coursework &amp; Topics:</h5>
+                  <div class="course-tags">
+                    ${tags.map(t => `<span class="course-tag">${escapeHtml(t)}</span>`).join('')}
+                  </div>
+                </div>
               </div>
             </div>
+            <button type="button" class="card-readmore-btn" aria-expanded="false" style="margin-top: auto;">
+              <span class="readmore-label">Read More</span>
+              <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+            </button>
           ` : ''}
         </article>
       `;
@@ -642,15 +705,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     grid.innerHTML = achievements.map(ach => {
       const items = Array.isArray(ach.items) ? ach.items : [];
+      const firstItem = items[0];
+      const extraItems = items.slice(1);
       return `
         <article class="achievement-card glass-card reveal active">
           <span class="achievement-icon">${ach.icon_emoji || '🏆'}</span>
           <h3>${escapeHtml(ach.title)}</h3>
           ${ach.description ? `<p>${escapeHtml(ach.description)}</p>` : ''}
-          ${items.length > 0 ? `
+          ${firstItem ? `
             <ul class="achievement-card-list">
-              ${items.map(it => `<li>${escapeHtml(it)}</li>`).join('')}
+              <li>${escapeHtml(firstItem)}</li>
             </ul>
+          ` : ''}
+          ${extraItems.length > 0 ? `
+            <div class="card-collapsible" aria-hidden="true">
+              <div class="card-collapsible-inner">
+                <ul class="achievement-card-list achievement-card-list--extra">
+                  ${extraItems.map(it => `<li>${escapeHtml(it)}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+            <button type="button" class="card-readmore-btn" aria-expanded="false">
+              <span class="readmore-label">Read More</span>
+              <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+            </button>
           ` : ''}
           ${ach.badge_text ? `<span class="achievement-badge">${escapeHtml(ach.badge_text)}</span>` : ''}
         </article>
