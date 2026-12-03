@@ -237,9 +237,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- CONTACT FORM VALIDATION & EMAILJS INTEGRATION ---
   const EMAILJS_CONFIG = {
-    PUBLIC_KEY: 'YOUR_EMAILJS_PUBLIC_KEY',
-    SERVICE_ID: 'YOUR_EMAILJS_SERVICE_ID',
-    TEMPLATE_ID: 'YOUR_EMAILJS_TEMPLATE_ID',
+    PUBLIC_KEY: '3xDWiyjIw8rtJ0v6H',
+    SERVICE_ID: 'service_cx7o9jf',
+    TEMPLATE_ID: 'template_hgf3kxj',
     RECIPIENT_EMAIL: 'shivamsingh88442288@gmail.com'
   };
 
