@@ -239,7 +239,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const EMAILJS_CONFIG = {
     PUBLIC_KEY: '3xDWiyjIw8rtJ0v6H',
     SERVICE_ID: 'service_cx7o9jf',
-    TEMPLATE_ID: 'template_20jphwj',
+    TEMPLATE_ID: 'template_hp4w8cn',
     RECIPIENT_EMAIL: 'shivamsingh88442288@gmail.com'
   };
 
