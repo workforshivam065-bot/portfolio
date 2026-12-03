@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS public.profile (
   bio_p2 TEXT DEFAULT 'Proactive leader and communicator experienced in operations management, organizing campus hackathons, public speaking, and sports. Striving to write clean, high-performance code and bridge real-world business requirements with cutting-edge artificial intelligence.',
   bio_p3 TEXT DEFAULT 'Currently in my 3rd semester of B.Tech CSE at Physics Wallah Skills, Lucknow, maintaining a 1st Year Cumulative CGPA of 8.1 / 10 (Semester 2: 8.73). Actively seeking opportunities to build impactful software products.',
   profile_image_url TEXT DEFAULT 'profile.png',
-  resume_url TEXT DEFAULT 'https://drive.google.com/file/d/1cbHPIxeLpHI-0Q1UfT000r-VoJKPw0hQ/view?usp=sharing',
+  resume_url TEXT DEFAULT 'Shivam_Singh_Resume.pdf',
   resume_updated_at TIMESTAMPTZ DEFAULT now(),
   created_at TIMESTAMPTZ DEFAULT now(),
   updated_at TIMESTAMPTZ DEFAULT now()
@@ -240,7 +240,7 @@ VALUES (
   'Proactive leader and communicator experienced in operations management, organizing campus hackathons, public speaking, and sports. Striving to write clean, high-performance code and bridge real-world business requirements with cutting-edge artificial intelligence.',
   'Currently in my 3rd semester of B.Tech CSE at Physics Wallah Skills, Lucknow, maintaining a 1st Year Cumulative CGPA of 8.1 / 10 (Semester 2: 8.73). Actively seeking opportunities to build impactful software products.',
   'profile.png',
-  'https://drive.google.com/file/d/1cbHPIxeLpHI-0Q1UfT000r-VoJKPw0hQ/view?usp=sharing'
+  'Shivam_Singh_Resume.pdf'
 )
 ON CONFLICT (id) DO UPDATE SET
   full_name = EXCLUDED.full_name,

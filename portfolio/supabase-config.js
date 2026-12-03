@@ -140,7 +140,7 @@
       bio_p2: 'Proactive leader and communicator experienced in operations management, organizing campus hackathons, public speaking, and sports. Striving to write clean, high-performance code and bridge real-world business requirements with cutting-edge artificial intelligence.',
       bio_p3: 'Currently in my 3rd semester of B.Tech CSE at Physics Wallah Skills, Lucknow, maintaining a 1st Year Cumulative CGPA of 8.1 / 10 (Semester 2: 8.73). Actively seeking opportunities to build impactful software products.',
       profile_image_url: 'profile.png',
-      resume_url: 'https://drive.google.com/file/d/1cbHPIxeLpHI-0Q1UfT000r-VoJKPw0hQ/view?usp=sharing'
+      resume_url: 'Shivam_Singh_Resume.pdf'
     },
     skills: [
       { id: '1', category: 'Programming Languages', name: 'C++', level: 90, proficiency: 'Advanced', display_order: 1 },

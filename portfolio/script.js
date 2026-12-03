@@ -392,9 +392,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (data.profile) {
         const p = data.profile;
         
-        // Update resume download button URL
+        // Update resume download button URL (ignore legacy placeholder Drive URL)
         const resumeBtn = document.querySelector('.hero-actions a.btn-primary');
-        if (resumeBtn && p.resume_url) {
+        if (resumeBtn && p.resume_url && !p.resume_url.includes('1cbHPIxeLpHI-0Q1UfT000r-VoJKPw0hQ')) {
           resumeBtn.href = p.resume_url;
         }
 

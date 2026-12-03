@@ -253,7 +253,10 @@
 
     // Resume info
     const resumeUrl = profile.resume_url || '#';
-    DOM.overviewResumeLink.href = resumeUrl;
+    const resolvedResumeUrl = (resumeUrl !== '#' && !resumeUrl.startsWith('http') && !resumeUrl.startsWith('/'))
+      ? '../' + resumeUrl
+      : resumeUrl;
+    DOM.overviewResumeLink.href = resolvedResumeUrl;
     DOM.overviewResumeDate.textContent = 'Active Link: ' + (resumeUrl.length > 50 ? resumeUrl.substring(0, 50) + '...' : resumeUrl);
 
     // Supabase URL status
@@ -971,9 +974,12 @@
     if (!state.data || !state.data.profile) return;
     const p = state.data.profile;
     const resumeUrl = p.resume_url || '#';
+    const resolvedResumeUrl = (resumeUrl !== '#' && !resumeUrl.startsWith('http') && !resumeUrl.startsWith('/'))
+      ? '../' + resumeUrl
+      : resumeUrl;
 
     document.getElementById('active-resume-target').textContent = resumeUrl;
-    document.getElementById('btn-view-live-resume').href = resumeUrl;
+    document.getElementById('btn-view-live-resume').href = resolvedResumeUrl;
     document.getElementById('manual-resume-url').value = resumeUrl.includes('drive.google') ? resumeUrl : '';
 
     if (p.resume_updated_at) {
