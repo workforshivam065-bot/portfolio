@@ -342,7 +342,8 @@ document.addEventListener('DOMContentLoaded', () => {
             time: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
             to_name: 'Shivam Singh',
             to_email: EMAILJS_CONFIG.RECIPIENT_EMAIL
-          }
+          },
+          { publicKey: EMAILJS_CONFIG.PUBLIC_KEY }
         );
 
         if (formSubmitStatus) {
@@ -358,11 +359,12 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }, 6000);
       } catch (err) {
-        console.error('Contact form email error:', err);
+        const detail = (err && (err.text || err.message)) ? (err.text || err.message) : '';
+        console.error('Contact form email error:', err && err.status ? `HTTP ${err.status}: ${detail}` : err);
         if (formSubmitStatus) {
           formSubmitStatus.textContent =
-            err && err.message
-              ? err.message
+            detail
+              ? `Unable to send message (${detail}). Please email ${EMAILJS_CONFIG.RECIPIENT_EMAIL} directly.`
               : `Unable to send message right now. Please email ${EMAILJS_CONFIG.RECIPIENT_EMAIL} directly.`;
           formSubmitStatus.className = 'form-submit-status error';
           formSubmitStatus.style.display = 'block';
